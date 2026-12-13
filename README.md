@@ -1,8 +1,8 @@
 # Lanterntide Angler
 
-![make.fun competition](https://make.fun/badge/best-fishing-game-20261213-1200.svg)
-![rank](https://make.fun/badge/best-fishing-game-20261213-1200/lwadui/lanterntide-angler/rank.svg)
-![reward](https://make.fun/badge/best-fishing-game-20261213-1200/lwadui/lanterntide-angler/reward.svg)
+[![make.fun competition](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
+[![rank](https://make.fun/badge/best-fishing-game-20261213-1200/lwadui/lanterntide-angler/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
+[![reward](https://make.fun/badge/best-fishing-game-20261213-1200/lwadui/lanterntide-angler/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 
 One lake, one lantern, one long day. **Lanterntide Angler** is a complete
 browser fishing game: cast into the Reed Shallows, the Lily Drift or the Deep
