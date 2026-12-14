@@ -32,15 +32,13 @@ export function drawTopBar(ctx, g) {
   const items = [
     ['Score', String(g.score)],
     ['Coins', String(g.coins)],
-    ['Caught', String(g.caught)],
-    ['Streak', g.streak > 1 ? 'x' + g.streak : '-'],
     ['Day left', clock],
   ];
-  let x = 330;
+  let x = 380;
   for (const [label, value] of items) {
-    text(ctx, label.toUpperCase(), x, 30, '700 11px Verdana, sans-serif', '#9fc3d8');
-    text(ctx, value, x, 51, '900 21px Verdana, sans-serif', '#ffffff');
-    x += label === 'Day left' ? 108 : 104;
+    text(ctx, label.toUpperCase(), x, 29, '700 11px Verdana, sans-serif', '#9fc3d8');
+    text(ctx, value, x, 52, '900 24px Verdana, sans-serif', '#ffffff');
+    x += 150;
   }
   const sky = PHASE_LABEL[g.phase] + ' · ' + WEATHER_LABEL[g.weather];
   text(ctx, sky, 1250, 32, '700 15px Verdana, sans-serif', '#ffe8b3', 'right');
@@ -48,27 +46,26 @@ export function drawTopBar(ctx, g) {
 }
 
 export function drawDayLog(ctx, g) {
-  const x = 1028;
+  const x = 1046;
   const y = 82;
-  panel(ctx, x, y, 238, 252, 14, 'rgba(10,22,34,0.88)');
+  panel(ctx, x, y, 220, 168, 14, 'rgba(10,22,34,0.72)');
   text(ctx, 'DAY LOG', x + 16, y + 24, '900 15px Georgia, serif', '#ffd166');
-  text(ctx, g.caught + ' fish · ' + g.dayValue + ' coins worth', x + 16, y + 47, '12px Verdana, sans-serif', '#cfe6f2');
-  const rows = g.log.slice(-6).reverse();
+  text(ctx, g.caught + ' fish · streak ' + (g.streak > 1 ? 'x' + g.streak : '-'), x + 16, y + 47, '12px Verdana, sans-serif', '#cfe6f2');
+  const rows = g.log.slice(-3).reverse();
   if (rows.length === 0) {
-    text(ctx, 'Nothing yet.', x + 16, y + 82, '13px Verdana, sans-serif', '#9fc3d8');
-    text(ctx, 'Cast into a spot and', x + 16, y + 104, '13px Verdana, sans-serif', '#9fc3d8');
-    text(ctx, 'watch the bobber.', x + 16, y + 124, '13px Verdana, sans-serif', '#9fc3d8');
+    text(ctx, 'Nothing yet — cast into', x + 16, y + 82, '13px Verdana, sans-serif', '#9fc3d8');
+    text(ctx, 'a spot, watch the bobber.', x + 16, y + 104, '13px Verdana, sans-serif', '#9fc3d8');
   }
   rows.forEach((entry, i) => {
-    const ry = y + 78 + i * 27;
+    const ry = y + 76 + i * 26;
     ctx.fillStyle = RARITY_COLORS[entry.rarity];
     ctx.beginPath();
     ctx.arc(x + 22, ry, 5, 0, Math.PI * 2);
     ctx.fill();
     text(ctx, entry.name, x + 36, ry, '700 12.5px Verdana, sans-serif', '#ffffff');
-    text(ctx, entry.kg.toFixed(1) + 'kg +' + entry.value, x + 222, ry, '12px Verdana, sans-serif', '#ffe8b3', 'right');
+    text(ctx, entry.kg.toFixed(1) + 'kg +' + entry.value, x + 204, ry, '12px Verdana, sans-serif', '#ffe8b3', 'right');
   });
-  text(ctx, 'B shop · L logbook · P pause', x + 16, y + 232, '11px Verdana, sans-serif', '#8fb4c9');
+  text(ctx, 'B shop · L logbook · P pause', x + 16, y + 150, '11px Verdana, sans-serif', '#8fb4c9');
 }
 
 export function drawPrompt(ctx, g) {
@@ -179,29 +176,45 @@ function bigCard(ctx, w, h) {
 }
 
 export function drawTitle(ctx, g, time) {
-  const [x, y] = bigCard(ctx, 720, 520);
-  text(ctx, 'LANTERNTIDE', W / 2, y + 74, '900 58px Georgia, serif', '#ffd166', 'center');
-  text(ctx, 'A N G L E R', W / 2, y + 122, '700 24px Georgia, serif', '#9fc3d8', 'center');
-  text(ctx, 'One lake, one lantern, one long day. Cast into the reeds, the lilies', W / 2, y + 166, '16px Verdana, sans-serif', '#eaf4fa', 'center');
-  text(ctx, 'or the deep channel — read the spot, the hour and the weather,', W / 2, y + 190, '16px Verdana, sans-serif', '#eaf4fa', 'center');
-  text(ctx, 'hook on the plunge, then win the tension fight without snapping.', W / 2, y + 214, '16px Verdana, sans-serif', '#eaf4fa', 'center');
+  const [x, y] = bigCard(ctx, 760, 560);
+  text(ctx, 'LANTERNTIDE', W / 2, y + 66, '900 58px Georgia, serif', '#ffd166', 'center');
+  text(ctx, 'A N G L E R', W / 2, y + 112, '700 24px Georgia, serif', '#9fc3d8', 'center');
+  // The goal, up front: what you are trying to do and how it is scored.
+  ctx.fillStyle = 'rgba(255,209,102,0.13)';
+  ctx.beginPath();
+  ctx.roundRect(x + 60, y + 136, 640, 74, 14);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,209,102,0.55)';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  text(ctx, 'GOAL', W / 2, y + 158, '900 14px Verdana, sans-serif', '#ffd166', 'center');
+  text(ctx, 'One day on the lake: land as many of the 12 species as you can', W / 2, y + 180, '700 16.5px Verdana, sans-serif', '#ffffff', 'center');
+  text(ctx, 'and run up the score before the lantern goes out at dusk.', W / 2, y + 200, '700 16.5px Verdana, sans-serif', '#ffffff', 'center');
   const how = [
-    ['AIM', 'Mouse or A / D picks the spot'],
-    ['CAST', 'Hold SPACE or mouse, release to throw'],
-    ['HOOK', 'Press the instant the bobber plunges (!)'],
-    ['FIGHT', 'Hold to reel, let go when tension screams, steer A / D against the run'],
-    ['GROW', 'B opens the tackle shop · L the logbook · P pauses · M mutes'],
+    ['1 · AIM + CAST', 'Mouse or A / D picks the spot — hold SPACE, release in the golden zone'],
+    ['2 · HOOK', 'Wait for the nibbles, press the instant the bobber plunges (!)'],
+    ['3 · FIGHT', 'Hold to reel, let go when tension screams, steer A / D against the run'],
+    ['SCORE', 'Fish pay coins by rarity and weight · streaks and perfect hooks pay bonus'],
+    ['GROW', 'Spend coins in the tackle shop (B) · logbook (L) hints where each fish hides'],
   ];
   how.forEach(([k, v], i) => {
-    const ry = y + 256 + i * 34;
-    text(ctx, k, x + 120, ry, '900 15px Verdana, sans-serif', '#ffd166');
-    text(ctx, v, x + 200, ry, '15px Verdana, sans-serif', '#eaf4fa');
+    const ry = y + 248 + i * 40;
+    text(ctx, k, x + 84, ry, '900 14.5px Verdana, sans-serif', '#ffd166');
+    text(ctx, v, x + 232, ry, '14.5px Verdana, sans-serif', '#eaf4fa');
   });
   const pulse = 0.75 + 0.25 * Math.sin(time * 4);
   ctx.save();
   ctx.globalAlpha = pulse;
-  text(ctx, 'PRESS ENTER OR CLICK TO START FISHING', W / 2, y + 478, '900 19px Verdana, sans-serif', '#7fd08c', 'center');
+  ctx.fillStyle = 'rgba(127,208,140,0.18)';
+  ctx.beginPath();
+  ctx.roundRect(W / 2 - 250, y + 468, 500, 54, 27);
+  ctx.fill();
+  ctx.strokeStyle = '#7fd08c';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  text(ctx, '▶  CLICK OR PRESS ENTER TO FISH', W / 2, y + 496, '900 19px Verdana, sans-serif', '#7fd08c', 'center');
   ctx.restore();
+  void g;
 }
 
 export function drawPause(ctx) {

@@ -587,8 +587,10 @@ class LanterntideGame {
     drawLineAndBobber(ctx, this, this.time);
     drawParticles(ctx, this.particles);
     if (!this.overlay && this.mode !== 'title') drawAimMarker(ctx, this, this.time);
-    drawTopBar(ctx, this);
-    drawDayLog(ctx, this);
+    // Clean first screen: no HUD behind the title goal card. During a fight
+    // the day log steps aside so the fish and tension meter own the frame.
+    if (this.mode !== 'title') drawTopBar(ctx, this);
+    if (this.mode !== 'title' && this.mode !== 'fight') drawDayLog(ctx, this);
     if (!this.overlay) drawFightMeter(ctx, this);
     if (!this.overlay && this.mode !== 'title') drawPowerMeter(ctx, this);
     if (!this.overlay) drawBanner(ctx, this);
@@ -643,7 +645,12 @@ class LanterntideGame {
       this.bobber = { active: true, x: 884, y: 386 };
       this.splash(838, WATER_Y + 30, 30, '#ffffff');
       this.showBanner('LEGENDARY ON THE LINE!', 99);
-      this.setPrompt('Hold to reel — let go before the line snaps · A/D steer against the run');
+      this.setPrompt('Hold to reel — let go before the line snaps');
+    } else if (name === 'title') {
+      this.dayT = 0.8; this.phase = phaseAt(this.dayT); this.palette = paletteAt(this.dayT);
+      this.weather = 'breeze';
+      this.mode = 'title';
+      this.setPrompt('');
     } else if (name === 'bite') {
       this.dayT = 0.12; this.dayLeft = 211; this.phase = phaseAt(this.dayT); this.palette = paletteAt(this.dayT);
       this.weather = 'rain';
